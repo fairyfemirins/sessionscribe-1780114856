@@ -1,66 +1,56 @@
 # SessionScribe: Reproducible Tutorial
 
-## Prerequisites
-- Python 3.11+
-- `pip` (Python package manager)
+This tutorial guides you through installing, testing, and using SessionScribe.
 
-## Installation
+## Prerequisites
+- Python 3.8+
+- `pip`
+
+## Step 1: Clone the Repository
 ```bash
-# Clone the repository
 git clone https://github.com/femirins/sessionscribe.git
 cd sessionscribe
+```
 
-# Create a virtual environment
+## Step 2: Install Dependencies
+```bash
 python3 -m venv venv
 source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+pip install pyte click
 ```
 
-## Usage
-### 1. Start Recording
+## Step 3: Test the Script
 ```bash
-# Start a new session
-sessionscribe start
-
-# Run commands (e.g., ls, echo, git)
-echo "Hello, World!"
-ls -la
-
-# Stop recording (Ctrl+D or type 'exit')
-exit
+echo "ls -l" | python sessionscribe.py --output SESSION_TEST.md
+cat SESSION_TEST.md
 ```
 
-### 2. Generate Markdown
+## Step 4: Record a Session
 ```bash
-# Stop recording and generate SESSION.md
-sessionscribe stop
+# Interactive mode
+python sessionscribe.py --output SESSION.md
+# Type commands, then press Ctrl+D to stop
 ```
 
-### 3. Exclude Sensitive Data
+## Step 5: Exclude Sensitive Commands
 ```bash
-# Start recording with --exclude-sensitive
-sessionscribe start --exclude-sensitive
+echo "echo 'my password is 123'" | python sessionscribe.py --exclude-sensitive --output SESSION_REDACTED.md
+cat SESSION_REDACTED.md
 ```
 
-## Output
-A `SESSION.md` file is generated in the current directory:
-
+## Expected Output
 ```markdown
-# Terminal Session: 2026-05-29 20:00:00
+# Terminal Session
 
-**Command:** `echo "Hello, World!"`
+## Command 1 (2026-05-30 04:18:47)
+
+**Input:**
+```bash
+[REDACTED]
+```
 
 **Output:**
 ```
-Hello, World!
-```
-
-**Command:** `ls -la`
-
-**Output:**
-```
--rw-r--r--  1 user  staff   123 May 29 19:59 README.md
+my password is 123
 ```
 ```
