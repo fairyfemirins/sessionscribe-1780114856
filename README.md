@@ -36,5 +36,9 @@ python sessionscribe.py --exclude-sensitive --output SESSION.md
 ## Example Output
 See [`SESSION_TEST.md`](SESSION_TEST.md) for an example.
 
-## License
-MIT
+## Note
+This repository was published under `fairyfemirins/sessionscribe-1780114856` due to namespace restrictions in cron mode.
+To transfer to `femirins/sessionscribe`:
+1. Go to: [https://github.com/fairyfemirins/sessionscribe-1780114856/settings](https://github.com/fairyfemirins/sessionscribe-1780114856/settings)
+2. Under "Danger Zone", select "Transfer repository".
+3. Enter `femirins/sessionscribe` as the new owner.
